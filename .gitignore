@@ -7,9 +7,9 @@ PROJECT_PLAN.md
 INITIATION_PROMPT.md
 *.prompt.md
 .venv/
-data/
-weights/
-outputs/
+/data/
+/weights/
+/outputs/
 results/
 *.log
 __pycache__/
