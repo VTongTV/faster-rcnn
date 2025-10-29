@@ -24,3 +24,13 @@ def resize_boxes(boxes, scale):
     if boxes.numel() > 0:
         new_boxes = boxes * scale
     return new_boxes
+
+
+def horizontal_flip(img, boxes):
+    c, h, w = img.shape
+    flipped = torch.flip(img, dims=[2])
+    new_boxes = boxes.clone() if boxes.numel() > 0 else boxes
+    if boxes.numel() > 0:
+        new_boxes[:, 0] = w - boxes[:, 0]
+        new_boxes[:, 2] = w - boxes[:, 2]
+    return flipped, new_boxes
