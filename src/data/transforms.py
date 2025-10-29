@@ -17,3 +17,10 @@ def resize_to_short_side(img, boxes, short_side=600):
     if boxes.numel() > 0:
         new_boxes = boxes * scale
     return resized, new_boxes, scale
+
+
+def resize_boxes(boxes, scale):
+    new_boxes = boxes.clone() if boxes.numel() > 0 else boxes
+    if boxes.numel() > 0:
+        new_boxes = boxes * scale
+    return new_boxes
