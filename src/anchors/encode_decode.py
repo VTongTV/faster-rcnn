@@ -42,3 +42,13 @@ def decode_boxes(deltas, anchors):
     x2 = px + pw / 2
     y2 = py + ph / 2
     return torch.stack([x1, y1, x2, y2], dim=1)
+
+
+def clip_boxes_to_image(boxes, img_h, img_w):
+    """clip xyxy boxes to the image boundary and return the clipped boxes."""
+    new = boxes.clone()
+    new[:, 0] = new[:, 0].clamp(min=0, max=img_w)
+    new[:, 1] = new[:, 1].clamp(min=0, max=img_h)
+    new[:, 2] = new[:, 2].clamp(min=0, max=img_w)
+    new[:, 3] = new[:, 3].clamp(min=0, max=img_h)
+    return new
