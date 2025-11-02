@@ -38,3 +38,14 @@ def generate_anchors(feature_h, feature_w, stride=16, scales=(128, 256, 512), ra
     shifts = torch.stack([sx.reshape(-1), sy.reshape(-1), sx.reshape(-1), sy.reshape(-1)], dim=1)
     anchors = (base[None, :, :] + shifts[:, None, :]).reshape(-1, 4)
     return anchors
+
+
+def generate_anchor_grid(image_h, image_w, stride=16, scales=(128, 256, 512), ratios=(0.5, 1.0, 2.0)):
+    """return anchors for a feature map of size (image_h/stride, image_w/stride).
+
+    the last shared conv layer has total stride 16, so the feature map
+    cells map to 16-pixel strides on the input image.
+    """
+    feature_h = image_h // stride
+    feature_w = image_w // stride
+    return generate_anchors(feature_h, feature_w, stride, scales, ratios)
