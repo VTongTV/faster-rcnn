@@ -57,3 +57,28 @@ def assign_anchor_targets(anchors, gt_boxes, fg_thresh=0.7, bg_thresh=0.3):
     gt_indices = gt_idx.clone()
     gt_indices[labels != 1] = -1
     return labels, gt_indices
+
+
+def sample_anchors(labels, batch_size=256, pos_ratio=0.5):
+    """sample batch_size anchors with up to 1:1 pos:neg.
+
+    returns a boolean mask of the sampled anchors. if fewer positives
+    than batch_size * pos_ratio, pad with negatives. ignored anchors
+    do not count toward the batch.
+    """
+    pos_idx = (labels == 1).nonzero(as_tuple=False).view(-1)
+    neg_idx = (labels == 0).nonzero(as_tuple=False).view(-1)
+
+    n_pos = min(int(batch_size * pos_ratio), pos_idx.numel())
+    n_neg = batch_size - n_pos
+    n_neg = min(n_neg, neg_idx.numel())
+
+    perm_pos = pos_idx[torch.randperm(pos_idx.numel())[:n_pos]] if n_pos > 0 else torch.empty(0, dtype=torch.long)
+    perm_neg = neg_idx[torch.randperm(neg_idx.numel())[:n_neg]] if n_neg > 0 else torch.empty(0, dtype=torch.long)
+
+    mask = torch.zeros(labels.shape[0], dtype=torch.bool)
+    if perm_pos.numel() > 0:
+        mask[perm_pos] = True
+    if perm_neg.numel() > 0:
+        mask[perm_neg] = True
+    return mask
