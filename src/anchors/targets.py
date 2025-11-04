@@ -23,3 +23,37 @@ def keep_inbound_anchors(anchors, img_h, img_w, stride=16):
     """return the subset of anchors that lie inside the image."""
     mask = filter_cross_boundary(anchors, img_h, img_w, stride)
     return anchors[mask], mask
+
+
+def assign_anchor_targets(anchors, gt_boxes, fg_thresh=0.7, bg_thresh=0.3):
+    """assign pos/neg labels to anchors by iou with ground truth.
+
+    returns (labels, gt_indices):
+      labels: 1 = positive, 0 = negative, -1 = ignored.
+      gt_indices: index of the matched gt box for each positive anchor,
+                 -1 for negatives.
+    a positive anchor has the highest iou with any gt box, or iou above
+    fg_thresh. a negative anchor has iou below bg_thresh with all gt.
+    """
+    if gt_boxes.numel() == 0:
+        labels = torch.full((anchors.shape[0],), -1, dtype=torch.long)
+        gt_indices = torch.full((anchors.shape[0],), -1, dtype=torch.long)
+        labels[:] = 0
+        return labels, gt_indices
+
+    from src.data.iou import iou
+    overlaps = iou(anchors, gt_boxes)
+    max_iou, gt_idx = overlaps.max(dim=1)
+
+    labels = torch.full((anchors.shape[0],), -1, dtype=torch.long)
+    labels[max_iou < bg_thresh] = 0
+
+    high = max_iou >= fg_thresh
+    labels[high] = 1
+
+    best_anchor_per_gt = overlaps.argmax(dim=0)
+    labels[best_anchor_per_gt] = 1
+
+    gt_indices = gt_idx.clone()
+    gt_indices[labels != 1] = -1
+    return labels, gt_indices
