@@ -39,3 +39,13 @@ def get_proposals(cls_scores, reg_deltas, anchors, img_h, img_w, cfg=None, train
     post_nms_top_n = cfg.rpn_post_nms_top_n_train if training else cfg.rpn_post_nms_top_n_test
     keep = keep[:post_nms_top_n]
     return proposals[keep], cls_scores[keep]
+
+
+def nms(boxes, scores, iou_threshold=0.7):
+    """single-class nms via torchvision. returns kept indices."""
+    return ops.nms(boxes, scores, iou_threshold)
+
+
+def batched_nms(boxes, scores, idxs, iou_threshold=0.7):
+    """per-class nms via torchvision. idxs give the class per box."""
+    return ops.batched_nms(boxes, scores, idxs, iou_threshold)
