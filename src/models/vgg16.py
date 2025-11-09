@@ -42,6 +42,18 @@ class VGG16Backbone(nn.Module):
                 if m.bias is not None:
                     nn.init.constant_(m.bias, 0)
 
+    def load_pretrained(self, state_dict_path):
+        """load pretrained vgg16 weights from a local file. only loads matching conv keys."""
+        sd = torch.load(state_dict_path, map_location="cpu", weights_only=True)
+        model_sd = self.state_dict()
+        loaded = 0
+        for k, v in sd.items():
+            if k in model_sd and v.shape == model_sd[k].shape:
+                model_sd[k] = v
+                loaded += 1
+        self.load_state_dict(model_sd)
+        return loaded
+
     def forward(self, x):
         return self.features(x)
 
