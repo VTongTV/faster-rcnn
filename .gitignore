@@ -2,7 +2,8 @@ arXiv-1506.01497v3/
 arXiv-*.tar.gz
 AGENTS.md
 timetable.md
-schedule.py
+/schedule.py
+audit_commits.py
 PROJECT_PLAN.md
 INITIATION_PROMPT.md
 *.prompt.md
