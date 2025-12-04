@@ -32,6 +32,19 @@ The RPN slides a small network over the backbone feature map and predicts propos
 
 Ren, S., He, K., Girshick, R., Sun, J. "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks." PAMI 2015.
 
+## Usage
+
+```bash
+# Train with 4-step alternating training
+python -m src.train.alternating --config configs/vgg16_voc07.yaml
+
+# Evaluate
+python -m src.eval.inference --checkpoint outputs/checkpoint.pth
+
+# Run experiments
+python -m src.experiment.runner --config configs/vgg16_voc07.yaml
+```
+
 ## License
 
 MIT
