@@ -3,6 +3,12 @@ from dataclasses import dataclass, field
 
 @dataclass
 class Config:
+    def __post_init__(self):
+        assert 0 < self.rpn_fg_thresh <= 1.0
+        assert 0 <= self.rpn_bg_thresh < self.rpn_fg_thresh
+        assert self.rpn_batch_size > 0
+        assert self.anchors_per_loc == len(self.anchor_scales_pascal) * len(self.anchor_ratios)
+        assert self.lr_initial > self.lr_decayed > 0
     sgd_momentum: float = 0.9
     weight_decay: float = 5e-4
 
