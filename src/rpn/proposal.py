@@ -49,3 +49,14 @@ def nms(boxes, scores, iou_threshold=0.7):
 def batched_nms(boxes, scores, idxs, iou_threshold=0.7):
     """per-class nms via torchvision. idxs give the class per box."""
     return ops.batched_nms(boxes, scores, idxs, iou_threshold)
+
+
+def get_proposals_batched(cls_scores_list, reg_deltas_list, anchors, img_h, img_w, cfg=None, training=True):
+    """batched proposal generation for multiple images."""
+    all_proposals = []
+    all_scores = []
+    for cls_scores, reg_deltas in zip(cls_scores_list, reg_deltas_list):
+        p, s = get_proposals(cls_scores, reg_deltas, anchors, img_h, img_w, cfg, training)
+        all_proposals.append(p)
+        all_scores.append(s)
+    return all_proposals, all_scores
