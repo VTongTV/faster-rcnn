@@ -24,12 +24,18 @@ def generate_base_anchors(scales, ratios):
     return torch.tensor(anchors, dtype=torch.float32)
 
 
+_cache = {}
+
+
 def generate_anchors(feature_h, feature_w, stride=16, scales=(128, 256, 512), ratios=(0.5, 1.0, 2.0)):
     """return (feature_h*feature_w*k, 4) anchors over the grid.
 
     anchors are in image pixel coordinates, centered on each feature
-    map cell center.
+    map cell center. cached by (feature_h, feature_w, stride, scales, ratios).
     """
+    key = (feature_h, feature_w, stride, scales, ratios)
+    if key in _cache:
+        return _cache[key]
     base = generate_base_anchors(scales, ratios)
     k = base.shape[0]
     shift_x = torch.arange(feature_w, dtype=torch.float32) * stride + stride / 2
@@ -37,6 +43,7 @@ def generate_anchors(feature_h, feature_w, stride=16, scales=(128, 256, 512), ra
     sy, sx = torch.meshgrid(shift_y, shift_x, indexing="ij")
     shifts = torch.stack([sx.reshape(-1), sy.reshape(-1), sx.reshape(-1), sy.reshape(-1)], dim=1)
     anchors = (base[None, :, :] + shifts[:, None, :]).reshape(-1, 4)
+    _cache[key] = anchors
     return anchors
 
 
