@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" role="img">
+  <title>Bounding Box Parameterization: Encode and Decode</title>
+  <desc>Visual explanation of the bbox encoding from paper eq. 2: an anchor box transforms to ground truth through 4 deltas (tx, ty, tw, th), and the reverse decode applies predicted deltas to the anchor.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0A14"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L8 5L1 8.5" fill="none" stroke="#C5A03F" stroke-width="1.5" stroke-linecap="round"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L8 5L1 8.5" fill="none" stroke="#20B2AA" stroke-width="1.5" stroke-linecap="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="550" fill="url(#bgGrad)"/>
+  <g opacity="0.04" stroke="#C5A03F" stroke-width="0.5">
+    <line x1="0" y1="0" x2="0" y2="550"/><line x1="50" y1="0" x2="50" y2="550"/>
+    <line x1="100" y1="0" x2="100" y2="550"/><line x1="150" y1="0" x2="150" y2="550"/>
+    <line x1="200" y1="0" x2="200" y2="550"/><line x1="250" y1="0" x2="250" y2="550"/>
+    <line x1="300" y1="0" x2="300" y2="550"/><line x1="350" y1="0" x2="350" y2="550"/>
+    <line x1="400" y1="0" x2="400" y2="550"/><line x1="450" y1="0" x2="450" y2="550"/>
+    <line x1="500" y1="0" x2="500" y2="550"/><line x1="550" y1="0" x2="550" y2="550"/>
+    <line x1="600" y1="0" x2="600" y2="550"/><line x1="650" y1="0" x2="650" y2="550"/>
+    <line x1="700" y1="0" x2="700" y2="550"/><line x1="750" y1="0" x2="750" y2="550"/>
+    <line x1="800" y1="0" x2="800" y2="550"/><line x1="850" y1="0" x2="850" y2="550"/>
+    <line x1="900" y1="0" x2="900" y2="550"/><line x1="950" y1="0" x2="950" y2="550"/>
+    <line x1="0" y1="50" x2="1000" y2="50"/><line x1="0" y1="100" x2="1000" y2="100"/>
+    <line x1="0" y1="150" x2="1000" y2="150"/><line x1="0" y1="200" x2="1000" y2="200"/>
+    <line x1="0" y1="250" x2="1000" y2="250"/><line x1="0" y1="300" x2="1000" y2="300"/>
+    <line x1="0" y1="350" x2="1000" y2="350"/><line x1="0" y1="400" x2="1000" y2="400"/>
+    <line x1="0" y1="450" x2="1000" y2="450"/><line x1="0" y1="500" x2="1000" y2="500"/>
+  </g>
+
+  <!-- Title -->
+  <text x="500" y="30" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="13" font-weight="700">Bounding Box Parameterization (Paper Eq. 2)</text>
+
+  <!-- ====== LEFT: ENCODE (anchor -> ground truth -> deltas) ====== -->
+  <text x="230" y="60" text-anchor="middle" fill="#9B7653" font-family="monospace" font-size="10">ENCODE</text>
+
+  <!-- Anchor box (dashed, rust) -->
+  <rect id="anchorBox" x="140" y="150" width="120" height="100" fill="none" stroke="#B7410E" stroke-width="2" stroke-dasharray="6 3" rx="3">
+    <animate attributeName="stroke-dashoffset" from="0" to="-9" dur="1.5s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Anchor center mark -->
+  <circle cx="200" cy="200" r="3" fill="#B7410E"/>
+  <!-- Anchor label -->
+  <text x="200" y="270" text-anchor="middle" fill="#B7410E" font-family="monospace" font-size="9">(xa, ya, wa, ha)</text>
+
+  <!-- Ground truth box (solid, teal) - offset from anchor -->
+  <rect id="gtBox" x="175" y="130" width="140" height="120" fill="none" stroke="#20B2AA" stroke-width="2" rx="3" opacity="0">
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="1.5s" fill="freeze"/>
+  </rect>
+  <!-- GT center -->
+  <circle cx="245" cy="190" r="3" fill="#20B2AA" opacity="0">
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="1.5s" fill="freeze"/>
+  </circle>
+  <!-- GT label -->
+  <text x="245" y="270" text-anchor="middle" fill="#20B2AA" font-family="monospace" font-size="9" opacity="0">
+    (x*, y*, w*, h*)
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="1.5s" fill="freeze"/>
+  </text>
+
+  <!-- Delta arrows (appear after GT box) -->
+  <!-- tx: horizontal shift from anchor center to GT center -->
+  <line x1="200" y1="200" x2="245" y2="200" stroke="#C5A03F" stroke-width="2" marker-end="url(#arrR)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="2.5s" fill="freeze"/>
+  </line>
+  <text x="222" y="195" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="9" font-weight="700" opacity="0">
+    tx
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="2.5s" fill="freeze"/>
+  </text>
+
+  <!-- ty: vertical shift -->
+  <line x1="200" y1="200" x2="200" y2="190" stroke="#C5A03F" stroke-width="2" marker-end="url(#arrR)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="3s" fill="freeze"/>
+  </line>
+  <text x="188" y="198" text-anchor="end" fill="#C5A03F" font-family="monospace" font-size="9" font-weight="700" opacity="0">
+    ty
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="3s" fill="freeze"/>
+  </text>
+
+  <!-- tw: width change (double arrow at bottom) -->
+  <line x1="140" y1="255" x2="175" y2="255" stroke="#20B2AA" stroke-width="1.5" opacity="0">
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="3.5s" fill="freeze"/>
+  </line>
+  <line x1="260" y1="255" x2="315" y2="255" stroke="#20B2AA" stroke-width="1.5" opacity="0">
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="3.5s" fill="freeze"/>
+  </line>
+  <text x="175" y="268" fill="#20B2AA" font-family="monospace" font-size="8" opacity="0">
+    tw = log(w*/wa)
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="3.5s" fill="freeze"/>
+  </text>
+
+  <!-- th: height change -->
+  <line x1="128" y1="150" x2="128" y2="130" stroke="#20B2AA" stroke-width="1.5" opacity="0">
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="4s" fill="freeze"/>
+  </line>
+  <text x="122" y="140" text-anchor="end" fill="#20B2AA" font-family="monospace" font-size="8" opacity="0">
+    th = log(h*/ha)
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="4s" fill="freeze"/>
+  </text>
+
+  <!-- ====== CENTER: FORMULAS ====== -->
+  <g transform="translate(430, 120)">
+    <rect x="0" y="0" width="160" height="220" rx="8" fill="#0D0D1A" stroke="#9B7653" stroke-width="1"/>
+    <text x="80" y="22" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="9" font-weight="600">Parameterization</text>
+    <line x1="10" y1="30" x2="150" y2="30" stroke="#9B7653" stroke-width="0.5" opacity="0.3"/>
+    
+    <text x="15" y="55" fill="#E8D5B7" font-family="monospace" font-size="9">tx = (x - xa) / wa</text>
+    <text x="15" y="75" fill="#E8D5B7" font-family="monospace" font-size="9">ty = (y - ya) / ha</text>
+    <text x="15" y="95" fill="#E8D5B7" font-family="monospace" font-size="9">tw = log(w / wa)</text>
+    <text x="15" y="115" fill="#E8D5B7" font-family="monospace" font-size="9">th = log(h / ha)</text>
+    
+    <line x1="10" y1="130" x2="150" y2="130" stroke="#9B7653" stroke-width="0.5" opacity="0.3"/>
+    <text x="80" y="150" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="9" font-weight="600">Decode</text>
+    
+    <text x="15" y="175" fill="#E8D5B7" font-family="monospace" font-size="9">x = tx·wa + xa</text>
+    <text x="15" y="195" fill="#E8D5B7" font-family="monospace" font-size="9">w = exp(tw)·wa</text>
+    <text x="15" y="212" fill="#9B7653" font-family="monospace" font-size="7">(same for y, h)</text>
+  </g>
+
+  <!-- ====== RIGHT: DECODE (anchor + deltas -> predicted box) ====== -->
+  <text x="770" y="60" text-anchor="middle" fill="#9B7653" font-family="monospace" font-size="10">DECODE</text>
+
+  <!-- Anchor box (dashed) -->
+  <rect x="700" y="150" width="120" height="100" fill="none" stroke="#B7410E" stroke-width="2" stroke-dasharray="6 3" rx="3">
+    <animate attributeName="stroke-dashoffset" from="0" to="-9" dur="1.5s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="760" cy="200" r="3" fill="#B7410E"/>
+  <text x="760" y="270" text-anchor="middle" fill="#B7410E" font-family="monospace" font-size="9">anchor</text>
+
+  <!-- Predicted box (gold) - morphs from anchor position -->
+  <!-- This box starts at the anchor position and smoothly transitions to the predicted position -->
+  <rect x="700" y="150" width="120" height="100" fill="none" stroke="#C5A03F" stroke-width="2.5" rx="3">
+    <animate attributeName="x" values="700;735" dur="1s" begin="2s" fill="freeze"/>
+    <animate attributeName="y" values="150;130" dur="1s" begin="2s" fill="freeze"/>
+    <animate attributeName="width" values="120;140" dur="1s" begin="2s" fill="freeze"/>
+    <animate attributeName="height" values="100;120" dur="1s" begin="2s" fill="freeze"/>
+  </rect>
+  <!-- Predicted center -->
+  <circle cx="760" cy="200" r="3" fill="#C5A03F">
+    <animate attributeName="cx" values="760;805" dur="1s" begin="2s" fill="freeze"/>
+    <animate attributeName="cy" values="200;190" dur="1s" begin="2s" fill="freeze"/>
+  </circle>
+  <text x="805" y="270" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="9">predicted</text>
+
+  <!-- Delta arrows on decode side (appear during morph) -->
+  <line x1="760" y1="200" x2="805" y2="190" stroke="#C5A03F" stroke-width="1.5" stroke-dasharray="3 2" opacity="0">
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="3s" fill="freeze"/>
+  </line>
+  <text x="785" y="188" fill="#C5A03F" font-family="monospace" font-size="8" opacity="0">
+    Δ
+    <animate attributeName="opacity" values="0;0;1" dur="0.01s" begin="3s" fill="freeze"/>
+  </text>
+
+  <!-- ====== BOTTOM: CYCLE DIAGRAM ====== -->
+  <g transform="translate(200, 380)">
+    <rect x="0" y="0" width="600" height="140" rx="8" fill="#0D0D1A" stroke="#9B7653" stroke-width="1"/>
+    <text x="300" y="22" text-anchor="middle" fill="#9B7653" font-family="monospace" font-size="9">Encode–Decode Round-Trip</text>
+    
+    <!-- Anchor -->
+    <rect x="30" y="45" width="80" height="50" rx="4" fill="#1A1A2E" stroke="#B7410E" stroke-width="1.5"/>
+    <text x="70" y="75" text-anchor="middle" fill="#B7410E" font-family="monospace" font-size="9">Anchor</text>
+    
+    <!-- Arrow: encode -->
+    <line x1="115" y1="70" x2="170" y2="70" stroke="#20B2AA" stroke-width="1.5" marker-end="url(#arrB)"/>
+    <text x="142" y="63" text-anchor="middle" fill="#20B2AA" font-family="monospace" font-size="7">encode</text>
+    
+    <!-- Deltas -->
+    <rect x="175" y="45" width="90" height="50" rx="4" fill="#0D1F2D" stroke="#C5A03F" stroke-width="1.5"/>
+    <text x="220" y="68" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="9">Deltas</text>
+    <text x="220" y="82" text-anchor="middle" fill="#9B7653" font-family="monospace" font-size="7">(tx,ty,tw,th)</text>
+    
+    <!-- Arrow: network predicts -->
+    <line x1="270" y1="70" x2="330" y2="70" stroke="#9B7653" stroke-width="1.5"/>
+    <text x="300" y="63" text-anchor="middle" fill="#9B7653" font-family="monospace" font-size="7">predict</text>
+    <!-- Small network icon -->
+    <rect x="315" y="50" width="40" height="40" rx="20" fill="#1A1A2E" stroke="#9B7653" stroke-width="1"/>
+    <text x="335" y="75" text-anchor="middle" fill="#9B7653" font-family="monospace" font-size="7">RPN</text>
+    
+    <!-- Arrow: decode -->
+    <line x1="360" y1="70" x2="410" y2="70" stroke="#B7410E" stroke-width="1.5" marker-end="url(#arrR)"/>
+    <text x="385" y="63" text-anchor="middle" fill="#B7410E" font-family="monospace" font-size="7">decode</text>
+    
+    <!-- Predicted box -->
+    <rect x="415" y="45" width="80" height="50" rx="4" fill="#1A1A2E" stroke="#C5A03F" stroke-width="1.5"/>
+    <text x="455" y="68" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="9">Predicted</text>
+    <text x="455" y="82" text-anchor="middle" fill="#9B7653" font-family="monospace" font-size="7">box</text>
+    
+    <!-- Animated dot tracing the path -->
+    <circle r="4" fill="#20B2AA" filter="url(#glow)">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M70 70 L220 70 L335 70 L455 70"/>
+    </circle>
+    
+    <!-- Verification note -->
+    <text x="300" y="120" text-anchor="middle" fill="#20B2AA" font-family="monospace" font-size="8">encode then decode = identity</text>
+  </g>
+</svg>

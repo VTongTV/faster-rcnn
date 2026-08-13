@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img">
+  <title>Results: mAP on VOC 2007 and COCO</title>
+  <desc>Key results from the Faster R-CNN paper: mAP on VOC 2007 test with different backbones and training data, plus COCO metrics.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A0A14"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#151520"/>
+      <stop offset="100%" stop-color="#0E0E18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="600" fill="url(#bgGrad)"/>
+  <g opacity="0.04" stroke="#C5A03F" stroke-width="0.5">
+    <line x1="0" y1="0" x2="0" y2="600"/><line x1="60" y1="0" x2="60" y2="600"/>
+    <line x1="120" y1="0" x2="120" y2="600"/><line x1="180" y1="0" x2="180" y2="600"/>
+    <line x1="240" y1="0" x2="240" y2="600"/><line x1="300" y1="0" x2="300" y2="600"/>
+    <line x1="360" y1="0" x2="360" y2="600"/><line x1="420" y1="0" x2="420" y2="600"/>
+    <line x1="480" y1="0" x2="480" y2="600"/><line x1="540" y1="0" x2="540" y2="600"/>
+    <line x1="600" y1="0" x2="600" y2="600"/><line x1="660" y1="0" x2="660" y2="600"/>
+    <line x1="720" y1="0" x2="720" y2="600"/><line x1="780" y1="0" x2="780" y2="600"/>
+    <line x1="840" y1="0" x2="840" y2="600"/><line x1="900" y1="0" x2="900" y2="600"/>
+    <line x1="0" y1="60" x2="960" y2="60"/><line x1="0" y1="120" x2="960" y2="120"/>
+    <line x1="0" y1="180" x2="960" y2="180"/><line x1="0" y1="240" x2="960" y2="240"/>
+    <line x1="0" y1="300" x2="960" y2="300"/><line x1="0" y1="360" x2="960" y2="360"/>
+    <line x1="0" y1="420" x2="960" y2="420"/><line x1="0" y1="480" x2="960" y2="480"/>
+    <line x1="0" y1="540" x2="960" y2="540"/>
+  </g>
+
+  <!-- Title -->
+  <text x="480" y="28" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="13" font-weight="700">Results: VOC 2007 Test mAP</text>
+  <line x1="200" y1="38" x2="760" y2="38" stroke="#9B7653" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- ====== BAR CHART: VOC 2007 results ====== -->
+  <g id="res-voc07" transform="translate(60, 60)">
+    <text x="420" y="12" text-anchor="middle" fill="#9B7653" font-family="monospace" font-size="9">VOC 2007 test — mAP at IoU 0.5</text>
+
+    <!-- Axes -->
+    <line x1="180" y1="30" x2="180" y2="320" stroke="#9B7653" stroke-width="1"/>
+    <line x1="180" y1="320" x2="800" y2="320" stroke="#9B7653" stroke-width="1"/>
+    <!-- Y-axis labels -->
+    <text x="175" y="40" text-anchor="end" fill="#9B7653" font-family="monospace" font-size="7">80</text>
+    <text x="175" y="100" text-anchor="end" fill="#9B7653" font-family="monospace" font-size="7">70</text>
+    <text x="175" y="160" text-anchor="end" fill="#9B7653" font-family="monospace" font-size="7">60</text>
+    <text x="175" y="220" text-anchor="end" fill="#9B7653" font-family="monospace" font-size="7">50</text>
+    <text x="175" y="280" text-anchor="end" fill="#9B7653" font-family="monospace" font-size="7">40</text>
+    <!-- Grid lines -->
+    <g stroke="#9B7653" stroke-width="0.3" opacity="0.2">
+      <line x1="180" y1="36" x2="800" y2="36"/>
+      <line x1="180" y1="96" x2="800" y2="96"/>
+      <line x1="180" y1="156" x2="800" y2="156"/>
+      <line x1="180" y1="216" x2="800" y2="216"/>
+      <line x1="180" y1="276" x2="800" y2="276"/>
+    </g>
+    <!-- Y-axis title -->
+    <text x="10" y="180" fill="#9B7653" font-family="monospace" font-size="8" transform="rotate(-90, 10, 180)">mAP (%)</text>
+
+    <!-- Bar 1: SS + ZF baseline (58.7) -->
+    <rect x="220" y="144.2" width="80" height="175.8" rx="3" fill="#9B7653" opacity="0">
+      <animate attributeName="height" values="0;175.8" dur="0.6s" begin="0.3s" fill="freeze"/>
+      <animate attributeName="y" values="320;144.2" dur="0.6s" begin="0.3s" fill="freeze"/>
+      <animate attributeName="opacity" values="0;0.5" dur="0.1s" begin="0.3s" fill="freeze"/>
+    </rect>
+    <text x="260" y="138" text-anchor="middle" fill="#9B7653" font-family="monospace" font-size="9" font-weight="700" opacity="0">
+      58.7
+      <animate attributeName="opacity" values="0;1" dur="0.2s" begin="0.9s" fill="freeze"/>
+    </text>
+    <text x="260" y="336" text-anchor="middle" fill="#9B7653" font-family="monospace" font-size="7">SS+ZF</text>
+
+    <!-- Bar 2: RPN + ZF shared (59.9) -->
+    <rect x="330" y="140.6" width="80" height="179.4" rx="3" fill="#20B2AA" opacity="0">
+      <animate attributeName="height" values="0;179.4" dur="0.6s" begin="0.6s" fill="freeze"/>
+      <animate attributeName="y" values="320;140.6" dur="0.6s" begin="0.6s" fill="freeze"/>
+      <animate attributeName="opacity" values="0;0.7" dur="0.1s" begin="0.6s" fill="freeze"/>
+    </rect>
+    <text x="370" y="134" text-anchor="middle" fill="#20B2AA" font-family="monospace" font-size="9" font-weight="700" opacity="0">
+      59.9
+      <animate attributeName="opacity" values="0;1" dur="0.2s" begin="1.2s" fill="freeze"/>
+    </text>
+    <text x="370" y="336" text-anchor="middle" fill="#20B2AA" font-family="monospace" font-size="7">RPN+ZF</text>
+
+    <!-- Bar 3: RPN + VGG shared, 07 data (69.9) -->
+    <rect x="440" y="110.4" width="80" height="209.6" rx="3" fill="#C5A03F" opacity="0">
+      <animate attributeName="height" values="0;209.6" dur="0.6s" begin="0.9s" fill="freeze"/>
+      <animate attributeName="y" values="320;110.4" dur="0.6s" begin="0.9s" fill="freeze"/>
+      <animate attributeName="opacity" values="0;0.7" dur="0.1s" begin="0.9s" fill="freeze"/>
+    </rect>
+    <text x="480" y="104" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="9" font-weight="700" opacity="0">
+      69.9
+      <animate attributeName="opacity" values="0;1" dur="0.2s" begin="1.5s" fill="freeze"/>
+    </text>
+    <text x="480" y="336" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="7">RPN+VGG 07</text>
+
+    <!-- Bar 4: RPN + VGG shared, 07+12 data (73.2) -->
+    <rect x="550" y="100.4" width="80" height="219.6" rx="3" fill="#C5A03F" opacity="0">
+      <animate attributeName="height" values="0;219.6" dur="0.6s" begin="1.2s" fill="freeze"/>
+      <animate attributeName="y" values="320;100.4" dur="0.6s" begin="1.2s" fill="freeze"/>
+      <animate attributeName="opacity" values="0;0.85" dur="0.1s" begin="1.2s" fill="freeze"/>
+    </rect>
+    <text x="590" y="94" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="9" font-weight="700" opacity="0">
+      73.2
+      <animate attributeName="opacity" values="0;1" dur="0.2s" begin="1.8s" fill="freeze"/>
+    </text>
+    <text x="590" y="336" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="7">RPN+VGG 07+12</text>
+
+    <!-- Bar 5: RPN + VGG shared, COCO+07+12 (78.8) — highlight -->
+    <rect x="660" y="83.8" width="80" height="236.2" rx="3" fill="#C5A03F" opacity="0">
+      <animate attributeName="height" values="0;236.2" dur="0.6s" begin="1.5s" fill="freeze"/>
+      <animate attributeName="y" values="320;83.8" dur="0.6s" begin="1.5s" fill="freeze"/>
+      <animate attributeName="opacity" values="0;1" dur="0.1s" begin="1.5s" fill="freeze"/>
+    </rect>
+    <!-- Gold highlight border -->
+    <rect x="658" y="81.8" width="84" height="240.2" rx="5" fill="none" stroke="#C5A03F" stroke-width="2" opacity="0">
+      <animate attributeName="opacity" values="0;0.8" dur="0.2s" begin="2.1s" fill="freeze"/>
+      <animate attributeName="stroke-width" values="2;3;2" dur="2s" begin="2.1s" repeatCount="indefinite"/>
+    </rect>
+    <text x="700" y="77" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="10" font-weight="700" opacity="0">
+      78.8
+      <animate attributeName="opacity" values="0;1" dur="0.2s" begin="2.1s" fill="freeze"/>
+    </text>
+    <text x="700" y="336" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="7">COCO+07+12</text>
+  </g>
+
+  <!-- ====== BOTTOM LEFT: COCO RESULTS ====== -->
+  <g id="res-coco" transform="translate(40, 410)" opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.5s" fill="freeze"/>
+    <rect x="0" y="0" width="440" height="170" rx="8" fill="url(#panelGrad)" stroke="#9B7653" stroke-width="1"/>
+    <text x="220" y="22" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="10" font-weight="700">COCO test-dev</text>
+
+    <text x="20" y="50" fill="#9B7653" font-family="monospace" font-size="8">Faster R-CNN + VGG-16</text>
+    <!-- mAP@0.5 -->
+    <rect x="20" y="62" width="300" height="24" rx="4" fill="#0A0A14" stroke="#20B2AA" stroke-width="0.8"/>
+    <rect x="20" y="62" width="182" height="24" rx="4" fill="#20B2AA" opacity="0.25"/>
+    <text x="30" y="79" fill="#20B2AA" font-family="monospace" font-size="9" font-weight="700">mAP@0.5 = 42.7</text>
+    <!-- mAP@[0.5:0.95] -->
+    <rect x="20" y="92" width="300" height="24" rx="4" fill="#0A0A14" stroke="#B7410E" stroke-width="0.8"/>
+    <rect x="20" y="92" width="93" height="24" rx="4" fill="#B7410E" opacity="0.25"/>
+    <text x="30" y="109" fill="#B7410E" font-family="monospace" font-size="9" font-weight="700">mAP@[.5,.95] = 21.9</text>
+
+    <line x1="20" y1="126" x2="420" y2="126" stroke="#9B7653" stroke-width="0.5" opacity="0.3"/>
+    <text x="20" y="144" fill="#9B7653" font-family="monospace" font-size="7">trained on COCO trainval</text>
+    <text x="20" y="158" fill="#9B7653" font-family="monospace" font-size="7">paper table 5</text>
+  </g>
+
+  <!-- ====== BOTTOM RIGHT: SPEED ====== -->
+  <g id="res-speed" transform="translate(500, 410)" opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.8s" fill="freeze"/>
+    <rect x="0" y="0" width="420" height="170" rx="8" fill="url(#panelGrad)" stroke="#9B7653" stroke-width="1"/>
+    <text x="210" y="22" text-anchor="middle" fill="#C5A03F" font-family="monospace" font-size="10" font-weight="700">Inference Speed</text>
+
+    <!-- ZF speed -->
+    <g transform="translate(20, 36)">
+      <text x="0" y="12" fill="#20B2AA" font-family="monospace" font-size="9" font-weight="600">ZF</text>
+      <rect x="30" y="2" width="350" height="16" rx="4" fill="#0A0A14" stroke="#9B7653" stroke-width="0.5"/>
+      <rect x="30" y="2" width="327" height="16" rx="4" fill="#20B2AA" opacity="0.25">
+        <animate attributeName="width" values="0;327" dur="0.6s" begin="3.0s" fill="freeze"/>
+      </rect>
+      <text x="370" y="14" fill="#20B2AA" font-family="monospace" font-size="8" font-weight="700">17 fps</text>
+      <text x="30" y="30" fill="#9B7653" font-family="monospace" font-size="7">59 ms total (10 ms proposals)</text>
+    </g>
+
+    <!-- VGG-16 speed -->
+    <g transform="translate(20, 82)">
+      <text x="0" y="12" fill="#C5A03F" font-family="monospace" font-size="9" font-weight="600">VGG-16</text>
+      <rect x="50" y="2" width="330" height="16" rx="4" fill="#0A0A14" stroke="#9B7653" stroke-width="0.5"/>
+      <rect x="50" y="2" width="96" height="16" rx="4" fill="#C5A03F" opacity="0.25">
+        <animate attributeName="width" values="0;96" dur="0.6s" begin="3.3s" fill="freeze"/>
+      </rect>
+      <text x="156" y="14" fill="#C5A03F" font-family="monospace" font-size="8" font-weight="700">5 fps</text>
+      <text x="50" y="30" fill="#9B7653" font-family="monospace" font-size="7">198 ms total (10 ms proposals thanks to shared conv)</text>
+    </g>
+
+    <line x1="20" y1="126" x2="400" y2="126" stroke="#9B7653" stroke-width="0.5" opacity="0.3"/>
+    <text x="20" y="144" fill="#9B7653" font-family="monospace" font-size="7">shared conv features make proposals nearly free</text>
+    <text x="20" y="158" fill="#9B7653" font-family="monospace" font-size="7">paper table 4</text>
+  </g>
+</svg>
